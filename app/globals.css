@@ -17,7 +17,7 @@
   --schiefer-700: #3d3d3c;
   --schiefer-600: #4f4f4d;
   --schiefer-500: #6b6b67;
-  --schiefer-400: #8a8a84;
+  --schiefer-400: #757570;
   --schiefer-300: #adaca4;
 
   /* --- Palette: Moos (Laubgrün, einziger Akzent) --- */
@@ -165,7 +165,7 @@
   --accent-foreground: var(--moos-800);
   --destructive: #7d3a2f;
   --border: var(--stein-200);
-  --input: var(--stein-300);
+  --input: var(--schiefer-400);
   --ring: var(--moos-600);
   --radius: 5px;
 }
@@ -279,7 +279,7 @@ html {
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
   }
 
   body {
@@ -326,5 +326,13 @@ html {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+
+  /* Sicherheitsnetz: Scroll-Reveal-Elemente (RevealOnScroll) dürfen bei
+     reduzierter Bewegung nie im "hidden"-Zustand (opacity: 0) stecken
+     bleiben, unabhängig vom Timing des useReducedMotion()-Hooks. */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

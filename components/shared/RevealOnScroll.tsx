@@ -22,6 +22,7 @@ export function RevealOnScroll({ children, variants = fadeUp, className, delay =
   return (
     <motion.div
       className={className}
+      data-reveal
       variants={variants}
       initial="hidden"
       whileInView="visible"

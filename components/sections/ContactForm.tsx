@@ -204,7 +204,7 @@ export function ContactForm() {
             />
           )}
         />
-        <Label htmlFor="datenschutz" className="text-sm font-normal text-schiefer-600">
+        <Label htmlFor="datenschutz" className="block text-sm font-normal leading-relaxed text-schiefer-600">
           Ich habe die{" "}
           <Link href="/datenschutz" className="text-moos-700">
             Datenschutzerklärung

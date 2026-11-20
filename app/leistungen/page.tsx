@@ -84,7 +84,13 @@ export default function LeistungenPage() {
             Unabhängig vom gewählten Rhythmus ist der Pflegeumfang je Besuch immer der gleiche.
           </RevealOnScroll>
 
-          <RevealOnScroll className="mt-10 overflow-x-auto">
+          <RevealOnScroll className="mt-10">
+            <div
+              className="overflow-x-auto"
+              tabIndex={0}
+              role="group"
+              aria-label="Preis pro Monat in Euro, nach Grabgröße und Pflegeintervall"
+            >
             <table className="w-full min-w-[520px] border-collapse text-left">
               <caption className="mb-3 text-left text-sm font-light text-schiefer-500">
                 Preis pro Monat in Euro, nach Grabgröße und Pflegeintervall
@@ -126,6 +132,7 @@ export default function LeistungenPage() {
                 </tr>
               </tbody>
             </table>
+          </div>
           </RevealOnScroll>
 
           <RevealOnScroll className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
