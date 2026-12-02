@@ -2,11 +2,9 @@ import { z } from "zod";
 import { services } from "@/lib/services-data";
 import { zusatzleistungen } from "@/lib/pricing";
 
-export const betreffOptionen = [
-  "Allgemeine Anfrage",
-  ...services.map((s) => s.titel),
-  ...zusatzleistungen.map((z) => z.titel),
-];
+export const betreffOptionen = Array.from(
+  new Set(["Allgemeine Anfrage", ...services.map((s) => s.titel), ...zusatzleistungen.map((z) => z.titel)]),
+);
 
 export const contactFormSchema = z.object({
   anrede: z.enum(["Herr", "Frau", "Divers"], { message: "Bitte wählen Sie eine Anrede." }),

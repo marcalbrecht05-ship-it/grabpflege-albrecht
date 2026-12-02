@@ -32,12 +32,13 @@ export default function DatenschutzPage() {
           <div>
             <h2 className="text-lg text-schiefer-800">2. Hosting</h2>
             <p className="mt-3">
-              Diese Website wird bei Vercel Inc. gehostet. Beim Aufruf der Seite verarbeitet Vercel
-              automatisch technische Server-Logfiles (u. a. IP-Adresse, Datum und Uhrzeit des Zugriffs,
-              aufgerufene Seite, verwendeter Browser), soweit dies für den sicheren und stabilen Betrieb der
-              Seite erforderlich ist. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse
-              am störungsfreien Betrieb). Die Logfiles werden nach einer kurzen, betriebsnotwendigen Frist
-              gelöscht.
+              Diese Website wird auf einem eigenen virtuellen Server (VPS) betrieben, den wir bei Hostinger
+              International Ltd. anmieten. Mit Hostinger besteht ein Auftragsverarbeitungsvertrag nach Art. 28
+              DSGVO. Beim Aufruf der Seite verarbeitet der Server automatisch technische Logfiles (u. a.
+              IP-Adresse, Datum und Uhrzeit des Zugriffs, aufgerufene Seite, verwendeter Browser), soweit dies
+              für den sicheren und stabilen Betrieb der Seite erforderlich ist. Rechtsgrundlage ist Art. 6 Abs.
+              1 lit. f DSGVO (berechtigtes Interesse am störungsfreien Betrieb). Die Logfiles werden nach
+              einer kurzen, betriebsnotwendigen Frist gelöscht.
             </p>
           </div>
 

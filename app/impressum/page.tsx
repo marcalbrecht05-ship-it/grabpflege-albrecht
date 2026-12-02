@@ -19,7 +19,7 @@ export default function ImpressumPage() {
 
         <div className="mt-10 flex flex-col gap-8 text-[17px] font-light leading-relaxed text-schiefer-600">
           <div>
-            <h2 className="text-lg text-schiefer-800">Angaben gemäß § 5 TMG</h2>
+            <h2 className="text-lg text-schiefer-800">Angaben gemäß § 5 DDG</h2>
             <p className="mt-3">
               {config.company.legalName}
               <br />
@@ -61,12 +61,8 @@ export default function ImpressumPage() {
           <div>
             <h2 className="text-lg text-schiefer-800">EU-Streitschlichtung</h2>
             <p className="mt-3">
-              Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:{" "}
-              <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener noreferrer">
-                https://ec.europa.eu/consumers/odr/ (öffnet in neuem Tab)
-              </a>
-              . Unsere E-Mail-Adresse finden Sie oben. Wir sind nicht verpflichtet und nicht bereit, an einem
-              Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
+              Wir sind nicht verpflichtet und nicht bereit, an einem Streitbeilegungsverfahren vor einer
+              Verbraucherschlichtungsstelle teilzunehmen.
             </p>
           </div>
         </div>
