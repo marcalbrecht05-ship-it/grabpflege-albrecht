@@ -1,0 +1,78 @@
+name: Deploy to Hostinger VPS
+
+# Baut bei jedem Push auf main (oder manuell per "Run workflow") das Image auf
+# dem Server frisch und startet den Container neu. Details und Rollback:
+# siehe docs/DEPLOYMENT.md.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1
+        env:
+          DEPLOY_SHA: ${{ github.sha }}
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          envs: DEPLOY_SHA
+          script_stop: true
+          script: |
+            set -euo pipefail
+
+            IMAGE="grabpflege-albrecht-web:latest"
+            PREV="grabpflege-albrecht-web:previous"
+            REPO="https://github.com/marcalbrecht05-ship-it/grabpflege-albrecht.git"
+            COMPOSE_DIR="/docker/grabpflege-albrecht"
+            TMP_DIR="$(mktemp -d /tmp/grabpflege-src.XXXXXX)"
+
+            cleanup() { rm -rf "$TMP_DIR"; }
+            trap cleanup EXIT
+
+            echo "==> Sichere aktuelles Image als $PREV"
+            docker tag "$IMAGE" "$PREV" 2>/dev/null \
+              && echo "Vorheriges Image gesichert." \
+              || echo "Kein vorhandenes Image zum Sichern (vermutlich erster Lauf)."
+
+            echo "==> Klone exakten Commit $DEPLOY_SHA"
+            git -C "$TMP_DIR" init -q
+            git -C "$TMP_DIR" remote add origin "$REPO"
+            git -C "$TMP_DIR" fetch --depth 1 origin "$DEPLOY_SHA"
+            git -C "$TMP_DIR" checkout -q FETCH_HEAD
+
+            echo "==> Baue Image (bei Fehler bricht das Skript hier ab, Seite bleibt unberührt)"
+            docker build -t "$IMAGE" "$TMP_DIR"
+
+            echo "==> Starte Container neu"
+            cd "$COMPOSE_DIR"
+            docker compose up -d --force-recreate --no-build
+
+            echo "==> Warte 20 Sekunden, bevor die Erreichbarkeit geprüft wird"
+            sleep 20
+
+            HTTP_STATUS="$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 https://grabpflege-albrecht.de || echo 000)"
+            echo "HTTP-Status: $HTTP_STATUS"
+
+            if [ "$HTTP_STATUS" -lt 200 ] || [ "$HTTP_STATUS" -ge 400 ]; then
+              echo "Website nicht erreichbar. Versuche Rollback auf $PREV."
+              if docker image inspect "$PREV" >/dev/null 2>&1; then
+                docker tag "$PREV" "$IMAGE"
+                cd "$COMPOSE_DIR"
+                docker compose up -d --force-recreate --no-build
+                echo "Rollback durchgeführt."
+              else
+                echo "Kein vorheriges Image für einen Rollback vorhanden."
+              fi
+              exit 1
+            fi
+
+            echo "==> Deployment erfolgreich (HTTP $HTTP_STATUS)"
+
+            echo "==> Räume verwaiste (dangling) Images auf. Entfernt NIE benannte Tags wie :backup-september."
+            docker image prune -f
